@@ -31,8 +31,8 @@ function SaleBanner() {
 
                 <div className="col-md-5 text-center mt-4 mt-md-0">
                 <img
-                 src="/images/sale-products.webp"
-                 alt="Sale products"
+                 src=""
+                 alt=""
                    className="img-fluid"
                     />
                 </div>

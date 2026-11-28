@@ -33,14 +33,47 @@
      
     }
    
-    
- 
+    #logos{
+        height: 45px;      
+  width: auto;       
+  max-width: 180px;  
+  object-fit: contain;
+  display: block;
+    }
+ /* Categories list div */
+ .catList{
+   position: absolute;
+   top: 170%;
+   left: 18%;
+   background-color: white;
+ }
+ .subCategories{
+    position: absolute;
+   top: 175%;
+   left: 30%;
+   background-color: white;
+ }
   
    #input1{
     margin-top: 22px;
     margin-left: 250px;
     width: 250px;
   padding: 8px;
+   }
+   li{
+    margin-bottom: 4px;
+   }
+   li:hover{
+    background-color: #FFF7ED;
+   color: orange;
+   
+   }
+   li a{
+    text-decoration: none;
+    color: black;
+   } 
+   li a:hover{
+    color: orange;
    }
  
   @keyframes direct{

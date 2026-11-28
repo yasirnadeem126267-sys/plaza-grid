@@ -34,6 +34,7 @@ function TopSearch() {
         <div className={`navbar navbar-expand-lg ${style['main-navbar']}`}>
           <div className="container">
             {/* LOGO */}
+            <img src="logo.png" alt="" id={style.logos} />
             <a className={`${style['navbar-brand']} ${style.logo} navbar-brand`} href="#">
               Plaza<span>grid</span>
             </a>
@@ -45,16 +46,85 @@ function TopSearch() {
               data-bs-toggle="collapse"
               data-bs-target="#mainNavbar"
             >
-              <span className="navbar-toggler-icon" />
             </button>
 
             <div className="collapse navbar-collapse" id="mainNavbar">
               {/* CATEGORIES BUTTON */}
-              <button className={`${style['category-btn']} ms-lg-4`}>
+              <button className={`${style['category-btn']} ms-lg-4`} data-bs-toggle="collapse" data-bs-target="#categories" type='button'>
                 <i className="bi bi-grid" />
                 Categories
               </button>
-
+              {/* Categories items div */}
+              <div id='categories' className={`${style.catList} collapse`} >
+                <ul>
+                  <li data-bs-toggle="collapse" data-bs-target="#subElectronics"><a href="">Electronics & Gadgets</a>
+                  </li>
+                    <li data-bs-toggle="collapse" data-bs-target="#subMen"> Men's Fashion</li>
+                  <li data-bs-toggle="collapse" data-bs-target="#subWomen"><a href="">Women's Fashion</a></li>
+                  <li data-bs-toggle="collapse" data-bs-target="#subKitchen"><a href="">Home & Kitchen</a></li>
+                  <li data-bs-toggle="collapse" data-bs-target="#subBuHealth"><a href="">Health & Beauty</a> </li>
+                  <li data-bs-toggle="collapse" data-bs-target="#subKids"><a href="">Kids & Toys</a></li>
+                  <li ><a href="">Sports & Fitness</a></li>
+                  <li><a href="">Deals</a></li>
+                  <li><a href="">Stationary</a></li>
+                  <li><a href="">Luggage</a></li>
+                </ul>
+              </div>
+              {/* Sub Categories */}
+              <div>
+                {/* 1. Electronics & Gadgets */}
+                <ul id='subElectronics' className={` ${style.subCategories} collapse`}>
+                  <li> <a href="">Smartphones & Tablets</a></li>
+                  <li><a href="">Laptops & Computers</a></li>
+                  <li><a href="">Smartwatches & Wearables</a></li>
+                  <li><a href="">Headphones, Earbuds & Speakers</a></li>
+                  <li><a href="">Chargers, Cables & Power Banks</a></li>
+                  <li><a href="">Cameras & Accessories</a></li>
+                </ul>
+                {/* Men's Fashion */}
+                 <ul id='subMen' className={` ${style.subCategories} collapse`}>
+                  <li> <a href="">T-Shirts & Polo Shirts</a></li>
+                  <li><a href="">Casual & Formal Shirts</a></li>
+                  <li><a href="">Jeans, Trousers & Chinos</a></li>
+                  <li><a href="">Eastern Wear (Shalwar Kameez & Kurtas)</a></li>
+                  <li><a href="">Men's Shoes (Sneakers, Formal, Sandals)</a></li>
+                  <li><a href="">• Watches, Wallets & Belts</a></li>
+                </ul>
+                {/* 3. Women's Fashion */}
+                 <ul id='subWomen' className={` ${style.subCategories} collapse`}>
+                  <li> <a href="">Unstitched & Stitched Suits</a></li>
+                  <li><a href="">Kurtis & Tops</a></li>
+                  <li><a href="">Women's Footwear</a></li>
+                  <li><a href="">• Handbags, Clutches & Jewelry</a></li>
+                </ul>
+                {/* 4. Home & Kitchen */}
+                 <ul id='subKitchen' className={` ${style.subCategories} collapse`}>
+                  <li> <a href="">Kitchen Appliances (Blenders, Air Fryers, Kettles)</a></li>
+                  <li><a href="">Cookware & Dining Sets</a></li>
+                  <li><a href="">Storage & Organizers</a></li>
+                  <li><a href="">Bedding, Cushions & Curtains</a></li>
+                  <li><a href="">Home Decor & Lighting</a></li>
+                  <li><a href=""> Cleaning & Laundry Supplies</a></li>
+                </ul>
+                {/* 5. Health & Beauty */}
+                <ul id='subBuHealth' className={` ${style.subCategories} collapse`}>
+                  <li> <a href="">Skincare</a></li>
+                  <li><a href="">Haircare & Styling Tools</a></li>
+                  <li><a href="">Makeup & Cosmetics</a></li>
+                  <li><a href="">Perfumes & Fragrances</a></li>
+                  <li><a href="">Personal Care & Grooming (Trimmers, Shavers)</a></li>
+                  <li><a href="">Health Monitors & Supplements</a></li>
+                </ul>
+                {/* 6. Kids & Toys */}
+                 <ul id='subKids' className={` ${style.subCategories} collapse`}>
+                  <li> <a href="">Boys' Clothing & Shoes</a></li>
+                  <li><a href="">Girls' Clothing & Shoes</a></li>
+                  <li><a href="">Baby Care & Diapers</a></li>
+                  <li><a href="">Action Figures & Dolls</a></li>
+                  <li><a href="">Educational & STEM Toys</a></li>
+                  <li><a href="">Remote Control & Outdoor Toys</a></li>
+                </ul>
+              </div>
               {/* SEARCH */}
               <form className={`${style['search-box']} mx-lg-4 my-3 my-lg-0`}>
                 <input
