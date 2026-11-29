@@ -31,7 +31,7 @@ function SaleBanner() {
 
                 <div className="col-md-5 text-center mt-4 mt-md-0">
                 <img
-                 src=""
+                 src="/bag.jpg"
                  alt=""
                    className="img-fluid"
                     />

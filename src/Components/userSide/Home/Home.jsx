@@ -6,6 +6,7 @@ import video2 from '../../../assets/video2.mp4';
 import video3 from '../../../assets/video3.mp4';
 import video4 from '../../../assets/video4.mp4';
 import SaleBanner from './SaleBanner';
+import TrendingProducts from './TrendingProducts';
 import { useState, useContext, useEffect } from 'react';
 import Cart from '../Cart/Cart';
 import CartTable from '../Cart/CartTable';
@@ -255,7 +256,7 @@ function Home() {
 
           {/* Sale Banner */}
           <SaleBanner></SaleBanner>
-
+          <TrendingProducts></TrendingProducts>
           {/* House Equipments row */}
       
           <h2>House Equipments</h2>

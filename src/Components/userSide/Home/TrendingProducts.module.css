@@ -1,0 +1,24 @@
+.wrapper{
+    background-color: #fff1e2;
+    min-height: 100vh;
+}
+.card-length{
+   height: 80%;
+}
+.rating{
+    color: rgb(239, 239, 117);
+    font-size: 20px;
+}
+.cardBtn {
+  background-color: #f97316 !important; 
+  color: #ffffff !important;           
+  border: 1px solid #f97316 !important;
+  transition: all 0.2s ease;
+}
+
+.cardBtn:hover,
+.cardBtn:active {
+  background-color: #ea580c !important;
+  color: #ffffff !important;
+  border-color: #ea580c !important;
+}
