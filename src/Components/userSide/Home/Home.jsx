@@ -188,13 +188,16 @@ function Home() {
           </div>
           {/* TRUST POINTS */}
           <div className={`${style['hero-trust']}`}>
-            <div className={`${style['trust-item']}`}>
-              <i className={`fa-solid fa-cart-arrow-down ${style['hero-icon']}`} />
-              <div>
-                <strong>Secure Shopping</strong>
+            
+            <div className={`${style['trust-item']}`} >
+                 <i className={`bi bi-lock ${style['hero-icon']}`} />
+                
+                 <div>
+                <strong>Secure Shopping</strong> 
                 <small>Safe &amp; protected</small>
-              </div>
-            </div>
+                </div>
+                 </div>
+              
             <div className={`${style['trust-item']}`}>
               <i className={`bi bi-truck ${style['hero-icon']}`} />
               <div>
@@ -203,7 +206,7 @@ function Home() {
               </div>
             </div>
             <div className={`${style['trust-item']}`}>
-              <i className={`fa-solid fa-house-flood-water ${style['hero-icon']}`} />
+              <i className={`bi-patch-check ${style['hero-icon']}`} />
               <div>
                 <strong>Trusted Sellers</strong>
                 <small>Verified stores</small>
