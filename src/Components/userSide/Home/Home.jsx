@@ -11,6 +11,7 @@ import { useState, useContext, useEffect } from 'react';
 import Cart from '../Cart/Cart';
 import CartTable from '../Cart/CartTable';
 import { DataContext } from '../DataContext';
+import TrustBadges from './TrustBadges';
 
 function Home() {
   const data = {
@@ -260,6 +261,7 @@ function Home() {
           {/* Sale Banner */}
           <SaleBanner></SaleBanner>
           <TrendingProducts></TrendingProducts>
+          <TrustBadges></TrustBadges>
           {/* House Equipments row */}
       
           <h2>House Equipments</h2>
