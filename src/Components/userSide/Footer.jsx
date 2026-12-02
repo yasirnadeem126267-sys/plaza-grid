@@ -1,5 +1,6 @@
 import React from 'react'
 import style from './Footer.module.css'
+import { Link } from 'react-router-dom';
 function Footer() {
   return (
     <>
@@ -9,7 +10,7 @@ function Footer() {
         <div className="col-lg-4 col-md-6">
           <p href="#" className={`${style['footer-logo']}`}>
             <i className="bi bi-bag-check-fill" />
-            MyShop<span>.</span>
+            plazaGrid<span>.</span>
           </p>
           <p className={`${style['footer-description']}`}>
             Your trusted online marketplace for quality products, reliable
@@ -34,60 +35,63 @@ function Footer() {
           <h5 className={`${style['footer-heading']}`}>Quick Links</h5>
           <ul className={`${style['footer-links']}`}>
             <li>
-              <a href="#">Home</a>
+        <Link to='/home'  className={style['footer-linksNew']}>Home</Link>
             </li>
-            <li>
-              <a href="#">All Products</a>
-            </li>
-            <li>
-              <a href="#">Categories</a>
-            </li>
-            <li>
-              <a href="#">Flash Deals</a>
-            </li>
-            <li>
-              <a href="#">Professional Shops</a>
-            </li>
+           <li >
+        <Link to='products' className={style['footer-linksNew']}>All Products</Link>
+           </li>
+           <li>
+          <Link to=''  className={style['footer-linksNew']}>Categories</Link>
+           </li>
+           <li>
+         <Link to=''  className={style['footer-linksNew']}>Flash Deals</Link>
+           </li>
+          
+           
           </ul>
         </div>
         <div className="col-lg-2 col-md-6 col-6">
           <h5 className={`${style['footer-heading']}`}>Customer Service</h5>
           <ul className={`${style['footer-links']}`}>
             <li>
-              <a href="#">My Account</a>
+                 <Link to='/userProfile'  className={style['footer-linksNew']}>My Account</Link>
             </li>
-            <li>
-              <a href="#">My Orders</a>
-            </li>
-            <li>
-              <a href="#">Track Order</a>
-            </li>
-            <li>
-              <a href="#">Return Policy</a>
-            </li>
-            <li>
-              <a href="#">Help Center</a>
-            </li>
+           <li>
+           <Link to='/userProfile'  className={style['footer-linksNew']}>My Orders</Link>
+           </li>
+           <li>
+         <Link to='/policies'  className={style['footer-linksNew']}>Track Order</Link>
+           </li>
+          <li>
+             <Link to='/policies'  className={style['footer-linksNew']}></Link>
+          </li>
+          <li>
+         <Link to='/policies'  className={style['footer-linksNew']}></Link>
+          </li>
+          <li>
+       <Link to='/faq'  className={style['footer-linksNew']}>Help Center</Link>
+          </li>
+          
           </ul>
         </div>
         <div className="col-lg-2 col-md-6 col-6">
           <h5 className={`${style['footer-heading']}`}>For Sellers</h5>
           <ul className={`${style['footer-links']}`}>
-            <li>
-              <a href="#">Become a Seller</a>
+            
+          <li>
+          <Link to=""  className={style['footer-linksNew']}>Open a Shop</Link>
+          </li>
+          
+           <li>
+            <Link to="/dashboard"   className={style['footer-linksNew']}>Admin Dashboard</Link>
             </li>
             <li>
-              <a href="#">Open a Shop</a>
+           <Link to='faq'  className={style['footer-linksNew']}>Seller Guidelines</Link>
             </li>
-            <li>
-              <a href="#">Seller Dashboard</a>
-            </li>
-            <li>
-              <a href="#">Seller Guidelines</a>
-            </li>
-            <li>
-              <a href="#">Contact Support</a>
-            </li>
+          <li>
+          <Link to="contact"  className={style['footer-linksNew']}>Contact</Link>
+          </li>
+           
           </ul>
         </div>
         <div className="col-lg-2 col-md-6 col-6">
@@ -95,11 +99,11 @@ function Footer() {
           <ul className={`${style['footer-links']} ${style['footer-contact']}`}>
             <li>
               <i className="bi bi-envelope" />
-              <a href="">Email Support</a>
+              <Link to="mailto:yasirnadeem126267@gmail.com"  className={style['footer-linksNew']}>Email Support</Link>
             </li>
             <li>
               <i className="bi bi-telephone" />
-              <a href="">Call Support</a>
+              <Link to='tel:+92330936567'  className={style['footer-linksNew']}>Call Support</Link>
             </li>
             <li>
               <i className="bi bi-clock" />
@@ -107,13 +111,14 @@ function Footer() {
             </li>
           </ul>
         </div>
+        <a   href='https://wa.me/923305936567' className={` ${style.whattsApp} btn btn-secondary  d-inline w-25 text-center`}>WhattsApp</a>
       </div>
       <div className={`${style['footer-bottom']}`}>
         <p>© 2026 plazaGrid. All rights reserved.</p>
         <div className={`${style['footer-bottom-links']}`}>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
-          <a href="#">Cookie Policy</a>
+          <Link to='/policies'>Privacy Policy</Link>
+          <Link to='privacy'>Terms &amp; Conditions</Link>
+          <Link to='/policies'>Cookie Policy</Link>
         </div>
       </div>
     </div>

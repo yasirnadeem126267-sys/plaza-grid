@@ -60,17 +60,17 @@
     padding: 0;
     margin: 0;
 }
-.footer-links li {
+.footer-linksNew  {
     margin-bottom: 13px;
     color: #9ca3af;
-    font-size: 13px;
+    font-size: 14px;
 }
-.footer-links a {
+.footer-links {
     color: #9ca3af;
     text-decoration: none;
     transition: 0.3s ease;
 }
-.footer-links a:hover {
+.footer-links Link:hover {
     color: #f59e0b;
     padding-left: 4px;
 }
@@ -111,6 +111,10 @@
 }
 .footer-bottom-links a:hover {
     color: #f59e0b;
+}
+.whattsApp{
+    color: #1458cd;
+
 }
 @media (max-width: 767px) {
     .main-footer {
