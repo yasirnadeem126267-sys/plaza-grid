@@ -1,4 +1,5 @@
 import style from './Dashboard.module.css'
+import { Link } from 'react-router-dom';
 let Dashboard=()=>{
     return(
         <>
@@ -35,10 +36,10 @@ let Dashboard=()=>{
         
           <span>Orders</span>
         </a>
-        <a href="admin-customers.html" className={style['menu-link']}>
-         
+        
+          <Link to='/customers' className={style['menu-link']}>
           <span>Customers</span>
-        </a>
+        </Link>
       
         <a href="admin-inventory.html" className={style['menu-link']}>
          
@@ -241,7 +242,9 @@ let Dashboard=()=>{
               <thead>
                 <tr>
                   <th>Order ID</th>
-                  <th>Customer</th>
+                  <th>
+                   Customers
+                  </th>
                   <th>Date</th>
                   <th>Amount</th>
                   <th>Payment</th>

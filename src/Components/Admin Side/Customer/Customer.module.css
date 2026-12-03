@@ -1,0 +1,13 @@
+/*  badge total count */
+.Badge {
+  background-color: #f97316;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+/* table header */
+.tableHeader {
+  background-color: #fff7ed;
+  color: #111827;
+  border-bottom: 2px solid #fed7aa;
+}
