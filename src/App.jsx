@@ -19,6 +19,7 @@ import Privacy from './Components/userSide/Privacy/Privacy'
 import History from './Components/userSide/History/History'
 import Customers from './Components/Admin Side/Customer/Customer'
 import WishList from './Components/userSide/WishList/Wishlist'
+import Aproducts from './Components/Admin Side/Products/Aproducts'
 let App = () => {
   return (
     <>
@@ -55,6 +56,7 @@ let App = () => {
             <Route path='/history' element={<History></History>}></Route>
             <Route path='/wishlist' element={<WishList></WishList>}></Route>
            <Route path='/customers' element={<Customers></Customers>}></Route>
+           <Route path='/Aproducts' element={<Aproducts></Aproducts>}></Route>
           </Routes>
           <Footer></Footer>
         </BrowserRouter>
