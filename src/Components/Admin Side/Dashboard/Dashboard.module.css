@@ -111,34 +111,11 @@ body {
     min-height: 100vh;
 }
 
-/* Topbar */
-.topbar {
-    height: 82px;
-    background: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 30px;
-    border-bottom: 1px solid #eee;
-}
 
-.topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
 
-.topbar-left h5 {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 4px;
-}
 
-.topbar-left p {
-    color: #999;
-    font-size: 12px;
-    margin: 0;
-}
+
+
 
 .sidebar-toggle {
     display: none;
@@ -150,17 +127,6 @@ body {
     font-size: 22px;
 }
 
-.admin-info {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-
-.admin-details {
-    display: flex;
-    flex-direction: column;
-}
 
 .admin-details strong {
     font-size: 13px;
@@ -468,9 +434,7 @@ body {
         margin-left: 0;
     }
 
-    .sidebar-toggle {
-        display: block;
-    }
+    
 }
 
 @media (max-width: 576px) {

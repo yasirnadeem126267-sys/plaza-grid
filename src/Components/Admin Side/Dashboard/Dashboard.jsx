@@ -1,5 +1,6 @@
 import style from './Dashboard.module.css'
 import { Link } from 'react-router-dom';
+import Topbar from '../Topbar/Topbar';
 let Dashboard=()=>{
     return(
         <>
@@ -8,7 +9,7 @@ let Dashboard=()=>{
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
   />
-
+  <Topbar></Topbar>
   <div className={style['admin-layout']}>
     {/* Sidebar */}
     <aside className={style.sidebar} id={style.sidebar} >
@@ -69,24 +70,7 @@ let Dashboard=()=>{
     {/* Main Content */}
     <main className={style['main-content']}>
       {/* Topbar */}
-      <header className={style.topbar}>
-        <div className={style['topbar-left']}>
-          <button className={style['sidebar-toggle']} id={style.sidebarToggle}>
-           Toggle
-          </button>
-          <div>
-            <h5>Dashboard</h5>
-            <p>Welcome back, Admin!</p>
-          </div>
-        </div>
-        <div className={style['admin-info']}>
-         
-          <div className={style['admin-details']}>
-            <strong>Administrator</strong>
-            <small>Store Admin</small>
-          </div>
-        </div>
-      </header>
+     
       {/* Dashboard Content */}
       <section className={style['dashboard-content']}>
         <div className={style['page-heading']}>
