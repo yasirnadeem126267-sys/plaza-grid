@@ -21,6 +21,7 @@ import Customers from './Components/Admin Side/Customer/Customer'
 import WishList from './Components/userSide/WishList/Wishlist'
 import Aproducts from './Components/Admin Side/Products/Aproducts'
 import Topbar from './Components/Admin Side/Topbar/Topbar'
+import Inventory from './Components/Admin Side/Inventory/Inventory'
 let App = () => {
   return (
     <>
@@ -59,6 +60,7 @@ let App = () => {
            <Route path='/customers' element={<Customers></Customers>}></Route>
            <Route path='/Aproducts' element={<Aproducts></Aproducts>}></Route>
            <Route path='/topbar' element={<Topbar></Topbar>}></Route>
+           <Route path='/inventory' element={<Inventory></Inventory>}></Route>
           </Routes>
           <Footer></Footer>
         </BrowserRouter>
