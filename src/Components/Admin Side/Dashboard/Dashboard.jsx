@@ -51,10 +51,11 @@ let Dashboard=()=>{
           <span>Messages</span>
         </a>
       
-        <a href="admin-profile.html" className={style['menu-link']}>
+        <Link  to='/adminProfile' className={style['menu-link']}>
+        <span>Admin Profile</span> </Link>
         
-          <span>Admin Profile</span>
-        </a>
+          
+        
         <a href="admin-settings.html" className={style['menu-link']}>
          
           <span>Settings</span>
