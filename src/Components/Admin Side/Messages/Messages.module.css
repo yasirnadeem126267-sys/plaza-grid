@@ -1,0 +1,38 @@
+
+.orangeText {
+  color: #ff6600;
+}
+
+.orangeBg {
+  background-color: #ff6600;
+}
+
+.headerBorder {
+  border-bottom: 2px solid #ff6600;
+}
+
+.sidebarBg {
+  background-color: #fffaf5;
+}
+
+.msgCard {
+  cursor: pointer;
+}
+
+.msgCard:hover {
+  border-color: #ff6600 !important;
+}
+
+.activeCard {
+  border-left: 4px solid #ff6600 !important;
+  background-color: #fff2e6 !important;
+}
+
+.orangeBtn {
+  background-color: #ff6600;
+  border: none;
+}
+
+.orangeBtn:hover {
+  background-color: #e65c00;
+}
