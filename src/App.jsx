@@ -24,6 +24,7 @@ import Topbar from './Components/Admin Side/Topbar/Topbar'
 import Inventory from './Components/Admin Side/Inventory/Inventory'
 import AdminProfile from './Components/Admin Side/adminProfile/AdminProfile'
 import Messages from './Components/Admin Side/Messages/Messages'
+import Orders from './Components/Admin Side/Orders/Orders'
 let App = () => {
   return (
     <>
@@ -65,6 +66,8 @@ let App = () => {
            <Route path='/inventory' element={<Inventory></Inventory>}></Route>
            <Route path='/adminProfile' element={<AdminProfile></AdminProfile>}></Route>
            <Route path='/messages' element={<Messages></Messages>}></Route>
+           {/* Admin side Orders */}
+           <Route path='/orders' element={<Orders></Orders>}></Route>
           </Routes>
           <Footer></Footer>
         </BrowserRouter>
