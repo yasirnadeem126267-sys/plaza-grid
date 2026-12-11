@@ -1,7 +1,10 @@
 import React from 'react'
 import style from './Aproducts.module.css'
 import img from './mobile2.jpg'
+import AddProduct from './AddProduct'
+import { useState } from 'react'
 function Aproducts() {
+    const [showForm, setShowForm] = useState(false);
     let products=[
         {
             id:1,
@@ -70,9 +73,22 @@ function Aproducts() {
                 </div>
                 {/* Add products div */}
                 <div className=" col-6 ">
-                    <button className={`${style['addProducts-btn']} float-end`}>+Add New Products</button>
+                    <button 
+    type="button" 
+    className={`${style['addProducts-btn']} float-end`} 
+    onClick={() => setShowForm(!showForm)}
+  >
+    {showForm ? 'Close' : '+Add New Products'}
+  </button>
                 </div>
             </div>
+            {/* Add products form */}
+           {showForm && (
+  <div className={`${style.AddProduct}`} id="addProduct">
+    <AddProduct />
+  </div>
+)}
+           
             {/* Search bar and filter (row 2)*/}
             <div className='row border border-1 border-secondary'>
                 {/* Input col no 1 */}
