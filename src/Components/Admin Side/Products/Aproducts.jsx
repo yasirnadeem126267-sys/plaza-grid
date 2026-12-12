@@ -3,64 +3,9 @@ import style from './Aproducts.module.css'
 import img from './mobile2.jpg'
 import AddProduct from './AddProduct'
 import { useState } from 'react'
-function Aproducts() {
+function Aproducts({data}) {
     const [showForm, setShowForm] = useState(false);
-    let products=[
-        {
-            id:1,
-            image:{img},
-            name:'Mobile',
-            category:'Electronics',
-            price: 50000,
-            stock: 10,
-            action:'',
-        },
-         {
-            id:2,
-            image:{img},
-            name:'Mobile',
-            category:'Electronics',
-            price: 50000,
-            stock: 10,
-            action:'',
-        },
-         {
-            id:3,
-            image3:{img},
-            name:'Mobile',
-            category:'Electronics',
-            price: 50000,
-            stock: 10,
-            action:'',
-        },
-         {
-            id:4,
-            image4:{img},
-            name:'Mobile',
-            category:'Electronics',
-            price: 50000,
-            stock: 10,
-            action:'',
-        },
-         {
-            id:5,
-            image5:{img},
-            name:'Mobile',
-            category:'Electronics',
-            price: 50000,
-            stock: 10,
-            action:'',
-        },
-        {
-            id:6,
-            image6: {img},
-            name:'Mobile',
-            category:'Electronics',
-            price: 50000,
-            stock: 10,
-            action:'',
-        },
-    ]
+   
   return (
     <>
     
@@ -135,7 +80,7 @@ function Aproducts() {
                         <th>Stock</th>
                         <th className='text-nowrap' style={{width:"1%"}}>Actions</th>
                     </tr>
-                    { products.map((item, value)=>(
+                    { data.map((item, value)=>(
                         <tr key={value}>
                         <td>{item.id}</td>
                         <td> <img src={img} alt="" /> </td>
