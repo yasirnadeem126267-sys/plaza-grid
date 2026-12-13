@@ -1,9 +1,9 @@
 import React from 'react'
 import style from './Aproducts.module.css'
 import img from './mobile2.jpg'
-import AddProduct from './AddProduct'
+import Form from './Form'
 import { useState } from 'react'
-function Aproducts({data}) {
+function Aproducts(props) {
     const [showForm, setShowForm] = useState(false);
    
   return (
@@ -30,7 +30,7 @@ function Aproducts({data}) {
             {/* Add products form */}
            {showForm && (
   <div className={`${style.AddProduct}`} id="addProduct">
-    <AddProduct />
+    <Form />
   </div>
 )}
            
@@ -50,7 +50,7 @@ function Aproducts({data}) {
                     <label htmlFor="category"></label>
                     <select name='category' className='form-select'>
                         <option value="mans" >All Categories</option>
-                         <option value="kids">Mens</option>
+                         <option value="mens">Mens</option>
                         <option value="kids">Kids</option>
                          <option value="woMens">Womens</option>
                           <option value="electronics">Electronics</option>
@@ -80,16 +80,19 @@ function Aproducts({data}) {
                         <th>Stock</th>
                         <th className='text-nowrap' style={{width:"1%"}}>Actions</th>
                     </tr>
-                    { data.map((item, value)=>(
+                    {
+                    props.data?.map((item, value)=>{
+                        return(
                         <tr key={value}>
                         <td>{item.id}</td>
-                        <td> <img src={img} alt="" /> </td>
+                        <td> <img src={item.img || img} alt="" /> </td>
                         <td>{item.name}</td>
                         <td>{item.category}</td>
                         <td>{item.price}</td>
                         <td>{item.stock}</td>
                         <td className='text-nowrap'><button className='btn btn-success'>Edit</button> <button className='btn btn-danger'>Delete</button></td>
-                    </tr>))
+                    </tr>)
+                    })
                     }
                   
                     
