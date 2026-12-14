@@ -25,6 +25,7 @@ import AdminProfile from './Components/Admin Side/adminProfile/AdminProfile'
 import Messages from './Components/Admin Side/Messages/Messages'
 import Orders from './Components/Admin Side/Orders/Orders'
 import Handler from './Components/Admin Side/Products/DataHandle'
+import Categories from './Components/Admin Side/Categories/Categories'
 
 let App = () => {
   return (
@@ -69,7 +70,7 @@ let App = () => {
            <Route path='/messages' element={<Messages></Messages>}></Route>
          
            <Route path='/orders' element={<Orders></Orders>}></Route>
-          
+          <Route path='/Acategories' element={<Categories></Categories>}></Route>
           </Routes>
           <Footer></Footer>
         </BrowserRouter>
