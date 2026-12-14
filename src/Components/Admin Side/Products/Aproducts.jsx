@@ -28,9 +28,14 @@ function Aproducts(props) {
                 </div>
             </div>
             {/* Add products form */}
-           {showForm && (
+          {showForm && (
   <div className={`${style.AddProduct}`} id="addProduct">
-    <Form />
+    <Form
+      handle={(newProduct) => {
+        props.handle(newProduct);
+        setShowForm(false);
+      }}
+    />
   </div>
 )}
            
@@ -85,7 +90,13 @@ function Aproducts(props) {
                         return(
                         <tr key={value}>
                         <td>{item.id}</td>
-                        <td> <img src={item.img || img} alt="" /> </td>
+                       <td>
+  <img
+    src={item.img || img}
+    alt={item.name}
+    style={{ width: "50px", height: "50px", objectFit: "cover" }}
+  />
+</td>
                         <td>{item.name}</td>
                         <td>{item.category}</td>
                         <td>{item.price}</td>

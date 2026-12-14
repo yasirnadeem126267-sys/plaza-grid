@@ -1,23 +1,36 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 let Form = (props) => {
+  const fileRef= useRef(null);
   const [data, senData] = useState({
     img: "",
     name: "",
     category: "",
     price: 0,
-    stock: 14,
+    stock: 0,
   });
 
   const Extra = ((e) => {
-    const { name, value } = e.target;
-    senData({ ...data, [name]: value });
+  
+    const { name, value, files, type } = e.target;
+      if(type==="file" && files[0]){
+    senData({ ...data, [name]: URL.createObjectURL(files[0])});
+      }else{
+        senData({ ...data, [name]: value});
+      }
   });
-
+ 
   const handleForm = (e) => {
     e.preventDefault();
-    props.handle(data);
+    props.handle({
+      ...data,
+       price: Number(data.price),
+      stock: Number(data.stock),
+  });
     senData({ img: "", name: "", category: "", price: "", stock: "" });
+    if (fileRef.current) {
+      fileRef.current.value = "";
+    }
   };
 
   return (
@@ -28,7 +41,7 @@ let Form = (props) => {
             <form className='w-25 float-end shadow-lg p-3' onSubmit={handleForm}>
               <h5>Enter Product Detail</h5>
               <label htmlFor="img" className='form-label'>Image</label>
-              <input type="file" id='img' className='form-label' name="img" onChange={Extra} />
+              <input type="file" ref={fileRef} id='img' className='form-label' name="img" onChange={Extra} />
               <label htmlFor="name">Name</label>
               <input type="text" placeholder='Enter Product Name' id='name' name='name' value={data.name} className='form-control' onChange={Extra} />
               <label htmlFor="category" className='form-label'>Category</label>

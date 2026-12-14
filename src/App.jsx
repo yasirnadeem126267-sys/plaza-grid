@@ -19,12 +19,12 @@ import Privacy from './Components/userSide/Privacy/Privacy'
 import History from './Components/userSide/History/History'
 import Customers from './Components/Admin Side/Customer/Customer'
 import WishList from './Components/userSide/WishList/Wishlist'
-import Aproducts from './Components/Admin Side/Products/Aproducts'
 import Topbar from './Components/Admin Side/Topbar/Topbar'
 import Inventory from './Components/Admin Side/Inventory/Inventory'
 import AdminProfile from './Components/Admin Side/adminProfile/AdminProfile'
 import Messages from './Components/Admin Side/Messages/Messages'
 import Orders from './Components/Admin Side/Orders/Orders'
+import Handler from './Components/Admin Side/Products/DataHandle'
 
 let App = () => {
   return (
@@ -62,7 +62,7 @@ let App = () => {
             <Route path='/history' element={<History></History>}></Route>
             <Route path='/wishlist' element={<WishList></WishList>}></Route>
            <Route path='/customers' element={<Customers></Customers>}></Route>
-           <Route path='/Aproducts' element={<Aproducts></Aproducts>}></Route>
+           <Route path='/dataHandle' element={<Handler></Handler>}></Route>
            <Route path='/topbar' element={<Topbar></Topbar>}></Route>
            <Route path='/inventory' element={<Inventory></Inventory>}></Route>
            <Route path='/adminProfile' element={<AdminProfile></AdminProfile>}></Route>

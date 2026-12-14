@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import styles from "./WishList.module.css";
+import styles from "./Wishlist.module.css";
 
 function WishList() {
     const [products, setProducts] = useState([
