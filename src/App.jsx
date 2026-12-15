@@ -26,6 +26,8 @@ import Messages from './Components/Admin Side/Messages/Messages'
 import Orders from './Components/Admin Side/Orders/Orders'
 import Handler from './Components/Admin Side/Products/DataHandle'
 import Categories from './Components/Admin Side/Categories/Categories'
+import UserLayout from './UserLayout'
+import AdminLayout from './AdminLayout'
 
 let App = () => {
   return (
@@ -45,11 +47,10 @@ let App = () => {
      
       <DataProvider>
         <BrowserRouter>
-          <TopSearch></TopSearch>
-          <Navbar></Navbar>
+         
           <Routes>
-            <Route path='/dashboard' element={<Dashboard></Dashboard>}></Route>
-            <Route path='/adminLogin' element={<AdminLogin></AdminLogin>}></Route>
+            {/* User Routes */}
+           <Route  element={<UserLayout></UserLayout>}>
             <Route path='/' element={<Home></Home>}></Route>
             <Route path='/contact' element={<ContactUs></ContactUs>}></Route>
             <Route path='/signUp' element={<Signup></Signup>}></Route>
@@ -62,17 +63,26 @@ let App = () => {
             <Route path='/privacy' element={<Privacy></Privacy>}></Route>
             <Route path='/history' element={<History></History>}></Route>
             <Route path='/wishlist' element={<WishList></WishList>}></Route>
-           <Route path='/customers' element={<Customers></Customers>}></Route>
-           <Route path='/dataHandle' element={<Handler></Handler>}></Route>
-           <Route path='/topbar' element={<Topbar></Topbar>}></Route>
-           <Route path='/inventory' element={<Inventory></Inventory>}></Route>
-           <Route path='/adminProfile' element={<AdminProfile></AdminProfile>}></Route>
-           <Route path='/messages' element={<Messages></Messages>}></Route>
+            <Route path='/footer' element={<Footer></Footer>}></Route>
+             </Route>
+            {/* Admin Routes */}
+            <Route path='/admin' element={<AdminLayout></AdminLayout>}>
+            
+           
+             <Route path='dashboard' element={<Dashboard></Dashboard>}></Route>
+            <Route path='adminLogin' element={<AdminLogin></AdminLogin>}></Route>
+           <Route path='customers' element={<Customers></Customers>}></Route>
+           <Route path='dataHandle' element={<Handler></Handler>}></Route>
+           <Route path='topbar' element={<Topbar></Topbar>}></Route>
+           <Route path='inventory' element={<Inventory></Inventory>}></Route>
+           <Route path='adminProfile' element={<AdminProfile></AdminProfile>}></Route>
+           <Route path='messages' element={<Messages></Messages>}></Route>
          
-           <Route path='/orders' element={<Orders></Orders>}></Route>
-          <Route path='/Acategories' element={<Categories></Categories>}></Route>
+           <Route path='orders' element={<Orders></Orders>}></Route>
+          <Route path='Acategories' element={<Categories></Categories>}></Route>
+           </Route>
           </Routes>
-          <Footer></Footer>
+         
         </BrowserRouter>
       </DataProvider>
     </>
