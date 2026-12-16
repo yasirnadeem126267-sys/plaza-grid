@@ -1,6 +1,7 @@
 import style from './Dashboard.module.css'
 import { Link } from 'react-router-dom';
 import Topbar from '../Topbar/Topbar';
+import AdminLayout from '../../../AdminLayout';
 let Dashboard=()=>{
     return(
         <>
@@ -9,65 +10,9 @@ let Dashboard=()=>{
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
   />
-  <Topbar></Topbar>
+ 
   <div className={style['admin-layout']}>
-    {/* Sidebar */}
-    <aside className={style.sidebar} id={style.sidebar} >
-      <div className={style['sidebar-brand']}>
-        <a href="../index.html">
-          plaza<span>Grid</span>
-        </a>
-        <p>ADMIN PANEL</p>
-      </div>
-      <div className={ style['sidebar-menu']}>
-       
-        <a href="admin-dashboard.html" className={`${style['menu-link']} ${style.active}`}>
-        
-          <span>Dashboard</span>
-        </a>
-        <a href="admin-products.html" className={style['menu-link']}>
-         
-          <span>Products</span>
-        </a>
-        <a href="admin-categories.html" className={style['menu-link']}>
-         
-          <span>Categories</span>
-        </a>
-        <a href="admin-orders.html" className={style['menu-link']}>
-        
-          <span>Orders</span>
-        </a>
-        
-          <Link to='/customers' className={style['menu-link']}>
-          <span>Customers</span>
-        </Link>
-      
-        <a href="admin-inventory.html" className={style['menu-link']}>
-         
-          <span>Inventory</span>
-        </a>
-        <a href="admin-messages.html" className={style['menu-link']}>
-        
-          <span>Messages</span>
-        </a>
-      
-        <Link  to='/adminProfile' className={style['menu-link']}>
-        <span>Admin Profile</span> </Link>
-        
-          
-        
-        <a href="admin-settings.html" className={style['menu-link']}>
-         
-          <span>Settings</span>
-        </a>
-      </div>
-      <div className={style['sidebar-bottom']}>
-        <a href="admin-login.html" className={style['logout-link']}>
-        
-          <span>Logout</span>
-        </a>
-      </div>
-    </aside>
+  
     {/* Main Content */}
     <main className={style['main-content']}>
       {/* Topbar */}
