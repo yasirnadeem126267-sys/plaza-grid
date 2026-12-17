@@ -28,6 +28,7 @@ import Handler from './Components/Admin Side/Products/DataHandle'
 import Categories from './Components/Admin Side/Categories/Categories'
 import UserLayout from './UserLayout'
 import AdminLayout from './AdminLayout'
+import Settings from './Components/Admin Side/Settings/Settings'
 
 let App = () => {
   return (
@@ -72,6 +73,7 @@ let App = () => {
              <Route path='dashboard' element={<Dashboard></Dashboard>}></Route>
             <Route path='adminLogin' element={<AdminLogin></AdminLogin>}></Route>
            <Route path='customers' element={<Customers></Customers>}></Route>
+           {/* Admin products panel */}
            <Route path='dataHandle' element={<Handler></Handler>}></Route>
            <Route path='topbar' element={<Topbar></Topbar>}></Route>
            <Route path='inventory' element={<Inventory></Inventory>}></Route>
@@ -80,6 +82,7 @@ let App = () => {
          
            <Route path='orders' element={<Orders></Orders>}></Route>
           <Route path='Acategories' element={<Categories></Categories>}></Route>
+          <Route path='settings' element={<Settings></Settings>}></Route>
            </Route>
           </Routes>
          

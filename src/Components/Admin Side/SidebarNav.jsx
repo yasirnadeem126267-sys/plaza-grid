@@ -48,10 +48,10 @@ function SidebarNav(){
                 
                   
                 
-                <a href="admin-settings.html" className={style['menu-link']}>
+                <Link to='settings' className={style['menu-link']}>
                  
                   <span>Settings</span>
-                </a>
+                </Link>
               </div>
               <div className={style['sidebar-bottom']}>
                 <a href="admin-login.html" className={style['logout-link']}>
