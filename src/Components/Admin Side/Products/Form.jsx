@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react';
-
+import { useContext } from 'react';
+import { ProductContext } from '../../../ProductContext';
 let Form = (props) => {
+  const {setProducts} = useContext(ProductContext)
   const fileRef= useRef(null);
   const [data, senData] = useState({
     img: "",
@@ -27,7 +29,17 @@ let Form = (props) => {
        price: Number(data.price),
       stock: Number(data.stock),
   });
-    senData({ img: "", name: "", category: "", price: "", stock: "" });
+   const formattedProduct = {
+      ...data,
+      price: Number(data.price),
+      stock: Number(data.stock),
+    };
+
+  
+   
+    
+      setProducts((prev) => [...prev, { ...formattedProduct, id: prev.length + 1 }]);
+       senData({ img: "", name: "", category: "", price:0, stock:0 });
     if (fileRef.current) {
       fileRef.current.value = "";
     }
@@ -41,7 +53,7 @@ let Form = (props) => {
             <form className='w-25 float-end shadow-lg p-3' onSubmit={handleForm}>
               <h5>Enter Product Detail</h5>
               <label htmlFor="img" className='form-label'>Image</label>
-              <input type="file" ref={fileRef} id='img' className='form-label' name="img" onChange={Extra} />
+              <input type="file" ref={fileRef} id='img' className='form-control' name="img" onChange={Extra} />
               <label htmlFor="name">Name</label>
               <input type="text" placeholder='Enter Product Name' id='name' name='name' value={data.name} className='form-control' onChange={Extra} />
               <label htmlFor="category" className='form-label'>Category</label>

@@ -20,7 +20,7 @@ function AdminLayout() {
         <Topbar />
     
       
-        <div className="p-4" flex-grow-1>
+        <div className="p-4" >
           <Outlet />
         </div>
       </div>

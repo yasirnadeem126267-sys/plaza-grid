@@ -1,7 +1,12 @@
+import { useContext } from 'react';
+import { ProductContext } from '../../../ProductContext';
+
 let Cart = (props) => {
+   const { products } = useContext(ProductContext);
+   console.log(products)
   return (
     <>
-      {props.data.products.map((item) => (
+      {products.map((item) => (
         <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-12 mb-3" key={item.id}>
           <div className="card">
             <img
@@ -17,7 +22,7 @@ let Cart = (props) => {
                 Stock: <span style={{ color: "green" }}>{item.stock}</span>
               </p>
               <p className="card-text">
-                Star: {item.rating.start} Reviews: {item.rating.reviews}
+                Star:  Reviews: 
               </p>
 
               <button
