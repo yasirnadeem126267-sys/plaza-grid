@@ -1,11 +1,24 @@
 import React from 'react'
+
+
+import { useContext } from 'react'
+import { ProductContext } from '../../../ProductContext'
 import style from './Aproducts.module.css'
 import img from './mobile2.jpg'
 import Form from './Form'
 import { useState } from 'react'
 function Aproducts(props) {
+  const {setProducts}= useContext(ProductContext)
     const [showForm, setShowForm] = useState(false);
-   
+    const [editingProduct, setEditingProduct] = useState(null);
+
+    //  Handle Delete
+   const handleDelete = (idToDelete) => {
+  const updated = (props.data || []).filter((item) => item.id !== idToDelete);
+  setProducts(updated);
+ 
+};
+
   return (
     <>
     
@@ -21,22 +34,52 @@ function Aproducts(props) {
                     <button 
     type="button" 
     className={`${style['addProducts-btn']} float-end`} 
-    onClick={() => setShowForm(!showForm)}
+  
+  onClick={() => {
+  setEditingProduct(null);
+  setShowForm((prev) => !prev);
+}}
+
+  
   >
+    
     {showForm ? 'Close' : '+Add New Products'}
+    
   </button>
                 </div>
             </div>
             {/* Add products form */}
           {showForm && (
-  <div className={`${style.AddProduct}`} id="addProduct">
-    <Form
-      handle={(newProduct) => {
-        props.handle(newProduct);
-        setShowForm(false);
-      }}
-    />
-  </div>
+<div
+  className={`${style.AddProduct}`}
+  id="addProduct"
+  onMouseDown={(e) => {
+    if (e.target === e.currentTarget) {
+      setShowForm(false);
+      setEditingProduct(null);
+    }
+  }}
+>
+  <Form
+    initialData={editingProduct}
+    handle={(productData) => {
+      if (editingProduct) {
+        const updated = (props.data || []).map((item) =>
+          item.id === editingProduct.id
+            ? { ...item, ...productData, id: editingProduct.id }
+            : item
+        );
+        setProducts(updated);
+       
+      } else {
+        props.handle(productData);
+      }
+      setEditingProduct(null);
+      setShowForm(false);
+    }}
+  />
+</div>
+
 )}
            
             {/* Search bar and filter (row 2)*/}
@@ -101,7 +144,11 @@ function Aproducts(props) {
                         <td>{item.category}</td>
                         <td>{item.price}</td>
                         <td>{item.stock}</td>
-                        <td className='text-nowrap'><button className='btn btn-success'>Edit</button> <button className='btn btn-danger'>Delete</button></td>
+                        <td className='text-nowrap'><button className='btn btn-success'  onClick={() => {
+    setEditingProduct(item);
+    setShowForm(true);
+  }}>Edit</button> <button className='btn btn-danger'  type="button"
+  onClick={() => handleDelete(item.id)}>Delete</button></td>
                     </tr>)
                     })
                     }

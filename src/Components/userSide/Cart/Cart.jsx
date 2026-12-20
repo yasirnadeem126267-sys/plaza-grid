@@ -22,7 +22,7 @@ let Cart = (props) => {
                 Stock: <span style={{ color: "green" }}>{item.stock}</span>
               </p>
               <p className="card-text">
-                Star:  Reviews: 
+                Star:5  Reviews: 400
               </p>
 
               <button
