@@ -2,7 +2,7 @@ import React, { useState, useContext } from 'react';
 import style from './TopSearch.module.css';
 import { Link } from 'react-router-dom';
 import { DataContext } from './DataContext'; 
-
+import video1 from '../../assets/video1.mp4';
 function TopSearch() {
   const [table, setTable] = useState(false);
   const { sharedData } = useContext(DataContext);
@@ -161,7 +161,16 @@ function TopSearch() {
                     {cartItems.length}
                   </span>
                 </button>
-
+               <video
+                          src={video1}
+                           autoPlay
+                          muted
+                          loop
+                          width="15%"
+                          height="90px"
+                          controls=""
+                         
+                        />
                 {/* CART TABLE */}
                 {table && (
                   <table className="table bg-white position-absolute end-0 mt-5 shadow" style={{ zIndex: 1000, width: '400px' }}>

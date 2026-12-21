@@ -1,0 +1,48 @@
+
+.heading {
+  border-left: 4px solid #ff6600;
+  padding-left: 10px;
+}
+
+.viewBtn {
+  border: 1px solid #ff6600;
+  color: #ff6600;
+}
+
+.viewBtn:hover {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+/* card styling */
+.productCard {
+  transition: transform 0.2s;
+}
+
+.productCard:hover {
+  transform: translateY(-4px);
+}
+
+.cardImg {
+  height: 200px;
+  object-fit: cover;
+}
+
+.newBadge {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+.priceText {
+  color: #ff6600;
+}
+
+.cartBtn {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+.cartBtn:hover {
+  background-color: #e65c00;
+  color: #ffffff;
+}

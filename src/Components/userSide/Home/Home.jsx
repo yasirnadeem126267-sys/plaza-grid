@@ -11,6 +11,7 @@ import { useState, useContext, useEffect } from 'react';
 import Cart from '../Cart/Cart';
 
 import TrustBadges from './TrustBadges';
+import NewArrivals from './NewArrivals';
 
 function Home() {
  
@@ -169,6 +170,7 @@ function Home() {
           {/* Sale Banner */}
           <SaleBanner></SaleBanner>
           <TrendingProducts></TrendingProducts>
+          <NewArrivals></NewArrivals>
           <TrustBadges></TrustBadges>
           {/* House Equipments row */}
       
@@ -301,7 +303,7 @@ function Home() {
           {/* =================================
            SMALL CATEGORY 2 — GROCERIES
       ================================== */}
-          <div className="col-6  col-lg-3 ">
+          <div className="col-6  col-lg-3 mt-md-0 mt-sm-2 ">
             <a href="#" className={`${style['category-card']} d-block`}>
               <img
                 src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85"
@@ -318,7 +320,7 @@ function Home() {
           {/* =================================
            SMALL CATEGORY 7 — HEALTH
       ================================== */}
-          <div className="col-6  col-lg-3 ">
+          <div className="col-6  col-lg-3 mt-md-0 mt-sm-2">
             <a href="#" className={`${style['category-card']} d-block`}>
               <img
                 src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=85"
