@@ -1,0 +1,41 @@
+.orangeBanner {
+  background-color: #ff6600;
+}
+
+.lightBanner {
+  background-color: #fff5ee;
+  border: 1px solid #ffd6ba;
+}
+
+/* buttons & badges */
+.whiteBtn {
+  background-color: #ffffff;
+  color: #ff6600;
+}
+
+.whiteBtn:hover {
+  background-color: #f2f2f2;
+  color: #e65c00;
+}
+
+.orangeBtn {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+.orangeBtn:hover {
+  background-color: #e65c00;
+  color: #ffffff;
+}
+
+.orangeBadge {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+/* image size */
+.bannerImg {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+}

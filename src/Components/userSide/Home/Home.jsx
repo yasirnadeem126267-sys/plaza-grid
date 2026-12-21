@@ -1,9 +1,9 @@
 import DataContext from '../DataContext';
 import style from './Home.module.css';
 import hero from '../../../assets/Hero-Image.avif';
-import video1 from '../../../assets/video1.mp4';
+
 import video2 from '../../../assets/video2.mp4';
-import video3 from '../../../assets/video3.mp4';
+
 import video4 from '../../../assets/video4.mp4';
 import SaleBanner from './SaleBanner';
 import TrendingProducts from './TrendingProducts';
@@ -12,6 +12,7 @@ import Cart from '../Cart/Cart';
 
 import TrustBadges from './TrustBadges';
 import NewArrivals from './NewArrivals';
+import MidBanners from './MidBanners';
 
 function Home() {
  
@@ -170,6 +171,7 @@ function Home() {
           {/* Sale Banner */}
           <SaleBanner></SaleBanner>
           <TrendingProducts></TrendingProducts>
+          <MidBanners></MidBanners>
           <NewArrivals></NewArrivals>
           <TrustBadges></TrustBadges>
           {/* House Equipments row */}
@@ -340,19 +342,7 @@ function Home() {
     <aside className="container">
       <section className="row">
         <div id="vid1" className="col-xxl-6 col-lg-6 col-md-12 col-sm-12">
-          <video
-            src={video1}
-             autoPlay
-            muted
-            loop
-            width="95%"
-            height="420px"
-            controls=""
-          
-          />
-        </div>
-        <div id="vid2" className="col-xxl-6 col-lg-6 col-md-12 col-sm-12">
-          <video
+           <video
             src={video2}
              autoPlay
             muted
@@ -363,23 +353,8 @@ function Home() {
             
           />
         </div>
-      </section>
-      <section className="row">
-        <div id={style.asid1} className="col-xxl-6 col-lg-6 col-md-12 col-sm-12">
-          {" "}
-          <video
-            src={video3}
-             autoPlay
-            muted
-            loop
-            width="95%"
-            height="420px"
-            controls=""
-            
-          />
-        </div>
-        <div id={style.asid2} className="col-xxl-6 col-lg-6 col-md-12 col-sm-12">
-          <video
+        <div id="vid2" className="col-xxl-6 col-lg-6 col-md-12 col-sm-12">
+         <video
             src={video4}
              autoPlay
             muted

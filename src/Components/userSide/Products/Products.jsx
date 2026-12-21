@@ -1,13 +1,32 @@
 import style from './Products.module.css'
+import video3 from '../../../assets/video3.mp4';
 function Products(){
     return(
         <>
         <div className='container'>
-            {/* Main div */}
-            <div className={`   ${style.first} pt-5`}>
+            {/* Main wrapper div  */}
+            
+            <div className={`${style.first} pt-5  row`}>
+              {/* left text div */}
+              <div className='col-md-6 col-sm-12'>
            <h3>Explore  <span style={{color:"orangered"}}>Our Products</span> </h3>
            <p className='lead'>Discover quality products and find exactly what you need.</p>
-            </div>
+           </div>
+           {/* Right side div */}
+           <div className='col-md-6 col-sm-12'>
+                   <video
+                            className='rounded-circle'
+                             src={video3}
+                              autoPlay
+                             muted
+                             loop
+                             width="95%"
+                             height="420px"
+                             controls=""
+                             
+                           />
+                           </div>
+                           </div>
         {/* Search row */}
         <div className="row mt-3">
              {/* Col no 2 */}
