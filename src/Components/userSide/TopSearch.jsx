@@ -7,12 +7,18 @@ function TopSearch() {
   const [table, setTable] = useState(false);
   const { sharedData } = useContext(DataContext);
   const { cartItems = [], quantities = [], increaseQty, decreaseQty } = sharedData || {};
-
+ const handleContainerBlur = (e) => {
+   
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setTable(false);
+     
+    }
+  };
   return (
     <>
       {/*Topbar start*/}
       <div className={`${style['top-bar']} `}>
-        <div className="container">
+        <div   className="container">
           <div className="d-flex justify-content-between align-items-center">
             <div>
               <span>
@@ -138,7 +144,7 @@ function TopSearch() {
               </form>
 
               {/* RIGHT SIDE */}
-              <div className={`${style['nav-actions']} ms-lg-auto d-flex `}>
+              <div className={`${style['nav-actions']} ms-lg-auto d-flex `} tabIndex={0} onBlur={handleContainerBlur}>
                 <div>
                   <Link to="/signIn" className="btn btn-success">
                     Sign In
@@ -171,49 +177,86 @@ function TopSearch() {
                           controls=""
                          
                         />
-                {/* CART TABLE */}
-                {table && (
-                  <table className="table bg-white position-absolute end-0 mt-5 shadow" style={{ zIndex: 1000, width: '400px' }}>
-                    <thead>
-                      <tr>
-                        <th>Name</th>
-                        <th>Image</th>
-                        <th>Price</th>
-                        <th>Remove</th>
-                        <th>Quantity</th>
-                        <th>Add</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {cartItems.length === 0 ? (
-                        <tr>
-                          <td colSpan="6" className="text-center">Cart is empty</td>
-                        </tr>
-                      ) : (
-                        cartItems.map((item, index) => (
-                          <tr key={item.id}>
-                            <td>{item.name}</td>
-                            <td>
-                              <img src={item.img} alt={item.name} style={{ width: '40px' }} />
-                            </td>
-                            <td>{item.price}</td>
-                            <td>
-                              <button className="btn btn-sm btn-danger" onClick={() => decreaseQty(index, item.id)}>
-                                -
-                              </button>
-                            </td>
-                            <td>{quantities[index]}</td>
-                            <td>
-                              <button className="btn btn-sm btn-success" onClick={() => increaseQty(index)}>
-                                +
-                              </button>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                )}
+               {/* CART DROPDOWN */}
+{table && (
+  <div className={style['cart-dropdown']}>
+    {/* Header */}
+    <div className={style['cart-header']}>
+      <span>Shopping Cart</span>
+      <span className="badge bg-warning text-dark">{cartItems.length} Items</span>
+    </div>
+
+    {/* Scrollable*/}
+    <div className={style['cart-body']}>
+      <table className={`table table-hover ${style['cart-table']}`}>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th className="text-center">Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cartItems.length === 0 ? (
+            <tr>
+              <td colSpan="3" className="text-center py-4 text-muted">
+                <i className="bi bi-cart-x fs-3 d-block mb-1"></i>
+                Your cart is empty
+              </td>
+            </tr>
+          ) : (
+            cartItems.map((item, index) => (
+              <tr key={item.id}>
+                <td>
+                  <div className="d-flex align-items-center gap-2">
+                    <img
+                      src={item.img}
+                      alt={item.name}
+                      className={style['cart-img']}
+                    />
+                    <span className="fw-medium text-truncate" style={{ maxWidth: '110px' }}>
+                      {item.name}
+                    </span>
+                  </div>
+                </td>
+                <td className="fw-semibold text-dark">Rs. {item.price}</td>
+                <td className="text-center">
+                  <div className={style['qty-box']}>
+                    <button
+                      type="button"
+                      className={style['qty-btn']}
+                      onClick={() => decreaseQty(index, item.id)}
+                    >
+                      -
+                    </button>
+                    <span className={style['qty-value']}>{quantities[index]}</span>
+                    <button
+                      type="button"
+                      className={style['qty-btn']}
+                      onClick={() => increaseQty(index)}
+                    >
+                      +
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+
+   
+    {cartItems.length > 0 && (
+      <div className={style['cart-footer']}>
+        <Link to="/cart" className={`btn ${style['checkout-btn']}`} onClick={() => setTable(false)}>
+          Proceed to Checkout
+        </Link>
+      </div>
+    )}
+  </div>
+)}
+
               </div>
             </div>
           </div>
