@@ -1,0 +1,44 @@
+.heading {
+  border-left: 4px solid #ff6600;
+  padding-left: 10px;
+}
+
+.price {
+  color: #ff6600;
+}
+
+/* card hover */
+.cardBox {
+  transition: transform 0.2s;
+}
+
+.cardBox:hover {
+  transform: translateY(-3px);
+}
+
+.itemImg {
+  height: 190px;
+  object-fit: cover;
+}
+
+/* buttons */
+.buyBtn {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+.buyBtn:hover {
+  background-color: #e65c00;
+  color: #ffffff;
+}
+
+.moreBtn {
+  border: 1px solid #ff6600;
+  color: #ff6600;
+  background-color: #ffffff;
+}
+
+.moreBtn:hover {
+  background-color: #ff6600;
+  color: #ffffff;
+}

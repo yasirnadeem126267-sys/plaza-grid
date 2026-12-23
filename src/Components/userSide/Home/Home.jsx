@@ -13,6 +13,7 @@ import Cart from '../Cart/Cart';
 import TrustBadges from './TrustBadges';
 import NewArrivals from './NewArrivals';
 import MidBanners from './MidBanners';
+import JustForYou from './JustforYou';
 
 function Home() {
  
@@ -173,6 +174,7 @@ function Home() {
           <TrendingProducts></TrendingProducts>
           <MidBanners></MidBanners>
           <NewArrivals></NewArrivals>
+          <JustForYou></JustForYou>
           <TrustBadges></TrustBadges>
           {/* House Equipments row */}
       
