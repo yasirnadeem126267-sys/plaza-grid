@@ -1,0 +1,24 @@
+
+.bannerBox {
+  background-color: #fff5ee;
+  border-top: 1px solid #ffd6ba;
+  border-bottom: 1px solid #ffd6ba;
+}
+
+/* submit button */
+.subBtn {
+  background-color: #ff6600;
+  color: #ffffff;
+}
+
+.subBtn:hover {
+  background-color: #e65c00;
+  color: #ffffff;
+}
+
+/* alert box */
+.successBox {
+  background-color: #ffffff;
+  color: #ff6600;
+  border: 1px solid #ff6600;
+}

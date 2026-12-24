@@ -14,6 +14,7 @@ import TrustBadges from './TrustBadges';
 import NewArrivals from './NewArrivals';
 import MidBanners from './MidBanners';
 import JustForYou from './JustforYou';
+import Newsletter from './Newsletter';
 
 function Home() {
  
@@ -369,6 +370,7 @@ function Home() {
         </div>
       </section>
     </aside>
+    <Newsletter></Newsletter>
   </main>
     </>
   )

@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { useContext } from 'react';
 import { ProductContext } from '../../../ProductContext';
+import { useEffect } from 'react';
 let Form = (props) => {
   const {setProducts} = useContext(ProductContext)
   const fileRef= useRef(null);
@@ -11,39 +12,66 @@ let Form = (props) => {
     price: 0,
     stock: 0,
   });
+// useEffect
+useEffect(() => {
+  if (props.initialData) {
+    senData({
+      img: props.initialData.img || "",
+      name: props.initialData.name || "",
+      category: props.initialData.category || "",
+      price: props.initialData.price ?? 0,
+      stock: props.initialData.stock ?? 0,
+    });
+  } else {
+    senData({ img: "", name: "", category: "", price: 0, stock: 0 });
+  }
+}, [props.initialData]);
 
   const Extra = ((e) => {
   
     const { name, value, files, type } = e.target;
       if(type==="file" && files[0]){
-    senData({ ...data, [name]: URL.createObjectURL(files[0])});
-      }else{
-        senData({ ...data, [name]: value});
+           const reader = new FileReader();
+           reader.onloadend = () => {
+      senData((prev) => ({
+        ...prev,
+        [name]: reader.result,
+      }));
+     
+    }
+     reader.readAsDataURL(files[0]);
+      }
+      else{
+       senData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
       }
   });
  
   const handleForm = (e) => {
-    e.preventDefault();
-    props.handle({
-      ...data,
-       price: Number(data.price),
-      stock: Number(data.stock),
-  });
-   const formattedProduct = {
-      ...data,
-      price: Number(data.price),
-      stock: Number(data.stock),
-    };
-
-  
-   
-    
-      setProducts((prev) => [...prev, { ...formattedProduct, id: prev.length + 1 }]);
-       senData({ img: "", name: "", category: "", price:0, stock:0 });
-    if (fileRef.current) {
-      fileRef.current.value = "";
-    }
+  e.preventDefault();
+  const formattedProduct = {
+    ...data,
+    price: Number(data.price),
+    stock: Number(data.stock),
   };
+
+  props.handle(formattedProduct);
+
+  if (!props.initialData) {
+    setProducts((prev) => [
+      ...prev,
+      { ...formattedProduct, id: Date.now() },
+    ]);
+  }
+
+  senData({ img: "", name: "", category: "", price: 0, stock: 0 });
+  if (fileRef.current) {
+    fileRef.current.value = "";
+  }
+};
+
 
   return (
     <>
