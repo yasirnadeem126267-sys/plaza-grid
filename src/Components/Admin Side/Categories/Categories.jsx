@@ -1,5 +1,23 @@
 import style from './Categories.module.css'
+import CategoryForm from './CategoryForm';
+import { useState } from 'react';
+import { useEffect } from 'react';
+import { useRef } from 'react';
 let Categories=()=>{
+     const [showForm, setShowForm] = useState(false);
+  const formRef = useRef(null);
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (formRef.current && !formRef.current.contains(e.target)) {
+        setShowForm(false);
+      }
+    };
+
+    if (showForm) {
+      document.addEventListener('mousedown', handleOutsideClick);
+    }
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [showForm]);
     return(
 <>
 <div className="container mt-2">
@@ -10,9 +28,21 @@ let Categories=()=>{
             <p>Manage all product categories in your store.</p>
         </div>
         <div className="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
-            <button className={`${style['add-btn']} float-end mt-3`}>+Categories</button>
+           <button 
+  className={`${style['add-btn']} float-end mt-3`}
+  onClick={() => setShowForm(true)}
+>
+  +Categories
+</button>
         </div>
     </div>
+    
+    {showForm && (
+      <div className="my-3" ref={formRef}>
+        <CategoryForm />
+      </div>
+    )}
+
     {/* 3 boxes row */}
     <div className="row g-4 mt-2">
         {/* Box no 1 */}
@@ -125,9 +155,6 @@ let Categories=()=>{
         </tbody>
     </table>
 </div>
-
-
-    
 </div>
 </>
     )

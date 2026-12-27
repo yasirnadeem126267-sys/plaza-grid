@@ -1,0 +1,28 @@
+
+.formCard {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+
+.cardHeader {
+  background-color: #ff6b00;
+  color: #ffffff;
+}
+
+
+.customInput:focus {
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.2);
+}
+
+.orangeBtn {
+  background-color: #ff6b00;
+  color: #ffffff;
+  border: none;
+}
+
+.orangeBtn:hover {
+  background-color: #e05e00;
+  color: #ffffff;
+}
