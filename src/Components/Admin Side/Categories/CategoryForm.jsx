@@ -1,32 +1,37 @@
 import React, { useState } from 'react';
 import styles from './CategoryForm.module.css';
 function CategoryForm() {
-  const [categoryName, setCategoryName] = useState('');
-  const [parentCategory, setParentCategory] = useState('');
-  const [description, setDescription] = useState('');
-  const [productsCount, setProductsCount] = useState('');
-  const [status, setStatus] = useState('Active');
-  const [actionType, setActionType] = useState('Publish Now');
+  
+  const [formData, setFormData] = useState({
+    categoryName: '',         
+    mainCategory: '',   
+    productCount:'', 
+    status:'',
+    quickAction:'',
+    description:'',
+   
+  });
+   const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData, 
+      [name]: value
+    });
+  };
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({
-      categoryName,
-      parentCategory,
-      description,
-      productsCount,
-      status,
-      actionType,
-    });
-   
+    
+   setFormData({
+     categoryName: '',         
+    mainCategory: '',   
+    productCount:'', 
+    status:'',
+    quickAction:'',
+    description:'',
+   })
+   console.log(formData)
   };
-  const handleReset = () => {
-    setCategoryName('');
-    setParentCategory('');
-    setDescription('');
-    setProductsCount('');
-    setStatus('Active');
-    setActionType('Publish Now');
-  };
+ 
 
   return (
    <div className="row justify-content-center">
@@ -53,9 +58,10 @@ function CategoryForm() {
                       type="text"
                       className={`form-control ${styles.customInput}`}
                       placeholder="e.g. Men's Fashion"
-                      value={categoryName}
-                      onChange={(e) => setCategoryName(e.target.value)}
+                      value={formData.categoryName}
+                      onChange={handleChange}
                       required
+                      name='categoryName'
                     />
                   </div>
 
@@ -63,8 +69,9 @@ function CategoryForm() {
                     <label className="form-label fw-semibold">Main Category</label>
                     <select
                       className={`form-select ${styles.customInput}`}
-                      value={parentCategory}
-                      onChange={(e) => setParentCategory(e.target.value)}
+                      value={formData.mainCategory}
+                       onChange={handleChange}
+                       name='mainCategory'
                     >
                       <option value="">Select Category Type</option>
                       <option value="Electronics">Electronics</option>
@@ -83,8 +90,9 @@ function CategoryForm() {
                       className={`form-control ${styles.customInput}`}
                       placeholder="e.g. 25"
                       min="0"
-                      value={productsCount}
-                      onChange={(e) => setProductsCount(e.target.value)}
+                      value={formData.productCount}
+                      onChange={handleChange}
+                      name='productCount'
                     />
                   </div>
 
@@ -92,8 +100,9 @@ function CategoryForm() {
                     <label className="form-label fw-semibold">Status</label>
                     <select
                       className={`form-select ${styles.customInput}`}
-                      value={status}
-                      onChange={(e) => setStatus(e.target.value)}
+                      value={formData.status}
+                      onChange={handleChange}
+                      name='status'
                     >
                       <option value="Active">Active (Visible on Store)</option>
                       <option value="Inactive">Inactive (Hidden)</option>
@@ -107,8 +116,9 @@ function CategoryForm() {
                   <label className="form-label fw-semibold">Quick Action</label>
                   <select
                     className={`form-select ${styles.customInput}`}
-                    value={actionType}
-                    onChange={(e) => setActionType(e.target.value)}
+                    value={formData.quickAction}
+                    onChange={handleChange}
+                    name='quickAction'
                   >
                     <option value="Publish Now">Publish Now</option>
                     <option value="Feature on Homepage">Feature on Homepage</option>
@@ -123,20 +133,15 @@ function CategoryForm() {
                     className={`form-control ${styles.customInput}`}
                     rows="3"
                     placeholder="Write short details about this category..."
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
+                    value={formData.description}
+                    onChange={handleChange}
+                    name='description'
                   ></textarea>
                 </div>
 
                 {/* Form Buttons */}
                 <div className="d-flex justify-content-end gap-2 border-top pt-3">
-                  <button
-                    type="button"
-                    className="btn btn-outline-secondary px-4"
-                    onClick={handleReset}
-                  >
-                    Reset
-                  </button>
+                
                   <button
                     type="submit"
                     className={`btn px-4 fw-semibold ${styles.orangeBtn}`}

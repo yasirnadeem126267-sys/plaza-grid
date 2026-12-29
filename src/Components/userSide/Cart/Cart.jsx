@@ -3,7 +3,6 @@ import { ProductContext } from '../../../ProductContext';
 
 let Cart = (props) => {
    const { products } = useContext(ProductContext);
-   console.log(products)
   return (
     <>
       {products.map((item) => (

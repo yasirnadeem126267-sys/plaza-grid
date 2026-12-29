@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AddProduct from "./Form";
 import Aproducts from "./Aproducts";
-import Form from "./Form";
 function Handler(){
      const [value, setValue]=useState([]);
      

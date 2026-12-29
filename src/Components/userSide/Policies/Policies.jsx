@@ -85,12 +85,9 @@ let Policies=()=>{
                <strong className='h4 fw-bold mb-2'>7. Receiving Your Order</strong>
                <p className='text-muted mb-0'>Check the parcel seal before paying the rider for Cash on Delivery orders.</p>
             </div>
-
-
          </div>
          {/* col no 2 */}
          <div className="col-xxl-5 col-xl-5 col-lg-5 col-md-12 col-sm-12">
-
         {/* Box1 of Col 2 */}
           <div className={`${style['fix-box1']} mt-3 shadow-sm p-4 text-center`}>
              <div className={`${style.iconCircle} mx-auto`}><i className="bi bi-headset"></i></div>
@@ -98,7 +95,6 @@ let Policies=()=>{
              <p className='text-muted small'>Have questions about your delivery? Our team is ready to assist you.</p>
             <button className={` ${style['fix-button'] }  mt-2 btn px-4` } >Contact Support</button>
           </div>
-
           {/* Box2 of Col 2 */}
           <div className={`${style['fix-box1']} mt-3 shadow-sm p-4`}>
              <h5 className='fw-bold border-bottom pb-2'>Useful Links</h5>
@@ -108,8 +104,6 @@ let Policies=()=>{
             <Link to="/history"className={`${style.hovers} lead`}>My Orders</Link>
             <Link to="/policies" className={`${style.hovers} lead`}>Return & Refund polices</Link>
             </div>
-          
-            
           </div>
 
 
