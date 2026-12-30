@@ -1,30 +1,58 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import styles from './CategoryForm.module.css';
+import { CategoryContext } from '../../../CategoryContext';
 function CategoryForm() {
-  
+  const {setCategory}= useContext(CategoryContext);
   const [formData, setFormData] = useState({
     categoryName: '',         
     mainCategory: '',   
     productCount:'', 
+    slug:'',
     status:'',
     quickAction:'',
     description:'',
    
   });
+  const generateSlug = (text) => {
+    return text
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-');
+  };
    const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData, 
-      [name]: value
-    });
+     if (name === 'categoryName') {
+      setFormData((prev) => ({
+        ...prev,
+        categoryName: value,
+        slug: generateSlug(value),
+      }));
+    } else if (name === 'slug') {
+      setFormData((prev) => ({
+        ...prev,
+        slug: generateSlug(value),
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+    
+ const [slug, setSlug] = useState('')
   };
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+     setCategory((prev) => [
+      ...prev,
+      { ...formData, id: Date.now() },
+    ]);
    setFormData({
      categoryName: '',         
     mainCategory: '',   
     productCount:'', 
+    slug:'',
     status:'',
     quickAction:'',
     description:'',
@@ -66,6 +94,7 @@ function CategoryForm() {
                   </div>
 
                   <div className="col-md-6">
+                    
                     <label className="form-label fw-semibold">Main Category</label>
                     <select
                       className={`form-select ${styles.customInput}`}
@@ -113,17 +142,16 @@ function CategoryForm() {
 
                 {/* Row 3: Action Option */}
                 <div className="mb-3">
-                  <label className="form-label fw-semibold">Quick Action</label>
-                  <select
-                    className={`form-select ${styles.customInput}`}
-                    value={formData.quickAction}
+                   <label className="form-label fw-semibold">Slug (URL)</label>
+                  <input
+                    type="text"
+                    className={`form-control ${styles.customInput}`}
+                    placeholder="e.g. mens-fashion"
+                    value={formData.slug}
                     onChange={handleChange}
-                    name='quickAction'
-                  >
-                    <option value="Publish Now">Publish Now</option>
-                    <option value="Feature on Homepage">Feature on Homepage</option>
-                    <option value="Schedule Later">Save for Later Review</option>
-                  </select>
+                    required
+                    name="slug"
+                  />
                 </div>
 
                 {/* Row 4: Description */}

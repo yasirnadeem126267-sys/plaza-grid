@@ -30,6 +30,7 @@ import Categories from './Components/Admin Side/Categories/Categories'
 import UserLayout from './UserLayout'
 import AdminLayout from './AdminLayout'
 import Settings from './Components/Admin Side/Settings/Settings'
+import { CategoryProvider } from './CategoryContext';
 
 let App = () => {
   return (
@@ -49,6 +50,7 @@ let App = () => {
      
       <DataProvider>
         <ProductProvider>
+          <CategoryProvider>
         <BrowserRouter>
          
           <Routes>
@@ -91,6 +93,7 @@ let App = () => {
           </Routes>
          
         </BrowserRouter>
+        </CategoryProvider>
          </ProductProvider>
       </DataProvider>
     </>

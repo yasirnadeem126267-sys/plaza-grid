@@ -1,9 +1,11 @@
 import style from './Categories.module.css'
 import CategoryForm from './CategoryForm';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { useEffect } from 'react';
 import { useRef } from 'react';
+import { CategoryContext } from '../../../CategoryContext';
 let Categories=()=>{
+  const {category}= useContext(CategoryContext)
      const [showForm, setShowForm] = useState(false);
   const formRef = useRef(null);
   useEffect(() => {
@@ -84,76 +86,50 @@ let Categories=()=>{
             <p>View and manage your product categories.</p>
             </div>
             <input type="text" placeholder='SearchHolder' className='float-end'/>
-    <table className='table'>
+            
+           
+                   <table className='table'>
         <tbody >
             <tr>
               
                 <th>#</th>
-                <th>Categories</th>
-                <th>Name</th>
-                <th>Discrition</th>
-                <th>Products</th>
+                <th>Category Name</th>
+                <th>Main Category</th>
+                <th>Initial Products Count</th>
                 <th>Status</th>
-                <th>action</th>
+                <th>Slug(URL)</th>
+                <th>Description</th>
             </tr>
-            
-            
-{/* row no 1 */}
-              <tr>
-                <td>#</td>
-                <td>Electronics</td>
-                <td>Electronic devices and accessories.</td>
-                 <td>5</td>
-                 <td>Housing</td>
-                 <td>Active</td>
-                 <td>  
+             { category.map((item,index)=>{
+              return(
+             <tr>
+              
+                <td>{index + 1}</td>
+                    <td>{item.categoryName}</td>
+                    <td>{item.mainCategory}</td>
+                    <td>{item.productCount}</td>
+                    <td>{item.status}</td>
+                    <td>{item.slug}</td>
+                    <td>{item.description}</td>
+                    
+                     <td>  
                     <button className='btn btn-secondary'>Edit</button>
                     <button className='btn btn-success'>Delete</button>
                      </td>
+               
               </tr>
+              
+              )
+            }
+            )
+             }
                 
-            {/* row no 2 */}
-           <tr>
-                <td>#</td>
-                <td>Accelaration</td>
-                <td>Useful everyday accessories.</td>
-                 <td>5</td>
-                 <td>Active</td>
-                 <td>Active</td>
-                 <td>  
-                     <button className='btn btn-secondary'>Edit</button>
-                    <button className='btn btn-success'>Delete</button>
-                     </td>
-              </tr>
-                {/* tr no 3 */}
-                <tr>
-                <td>#</td>
-                <td>Sports</td>
-                <td>Clothing, shoes and fashion items.</td>
-                 <td>6</td>
-                 <td>products</td>
-                 <td>In Active</td>
-                 <td>  
-                    <button className='btn btn-secondary'>Edit</button>
-                    <button className='btn btn-success'>Delete</button>
-                     </td>
-              </tr>
-                {/* row no 4 */}
-                <tr>
-                <td>#</td>
-                <td>Home</td>
-                <td>Electronic devices and accessories.</td>
-                 <td>3</td>
-                 <td>Active</td>
-                 <td>Active</td>
-                 <td>  
-                    <button className='btn btn-secondary'>Edit</button>
-                    <button className='btn btn-success'>Delete</button>
-                     </td>
-              </tr>
+            
+             
                 
         </tbody>
     </table>
+  
 </div>
 </div>
 </>
