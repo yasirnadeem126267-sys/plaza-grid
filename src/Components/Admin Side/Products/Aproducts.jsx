@@ -14,7 +14,7 @@ function Aproducts(props) {
     const [editingProduct, setEditingProduct] = useState(null);
     //  Handle Delete
    const handleDelete = (idToDelete) => {
-  const updated = (props.data || []).filter((item) => item.id !== idToDelete);
+  const updated = (props || []).filter((item) => item.id !== idToDelete);
   setProducts(updated);
  
 };
@@ -129,7 +129,7 @@ function Aproducts(props) {
                         <th className='text-nowrap' style={{width:"1%"}}>Actions</th>
                     </tr>
                     {
-                    products.data?.map((item, value)=>{
+                    products.map((item, value)=>{
                         return(
                         <tr key={value}>
                         <td>{item.id}</td>

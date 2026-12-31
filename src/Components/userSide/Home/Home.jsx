@@ -13,7 +13,7 @@ import Cart from '../Cart/Cart';
 import TrustBadges from './TrustBadges';
 import NewArrivals from './NewArrivals';
 import MidBanners from './MidBanners';
-import JustForYou from './JustforYou';
+import JustForYou from './JustForYou';
 import Newsletter from './Newsletter';
 
 function Home() {

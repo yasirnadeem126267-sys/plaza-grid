@@ -5,9 +5,23 @@ import { useEffect } from 'react';
 import { useRef } from 'react';
 import { CategoryContext } from '../../../CategoryContext';
 let Categories=()=>{
+    
   const {category}= useContext(CategoryContext)
+  const {setCategory}=useContext(CategoryContext)
      const [showForm, setShowForm] = useState(false);
   const formRef = useRef(null);
+  const handleDelete = (idToDelete) => {
+  const updated = (category || []).filter((item) => item.id !== idToDelete);
+  setCategory(updated);
+ 
+};
+const [editData, setEditData] = useState(null);
+
+const handleEdit = (item) => {
+  setEditData(item);
+  setShowForm(true);
+};
+
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (formRef.current && !formRef.current.contains(e.target)) {
@@ -113,8 +127,8 @@ let Categories=()=>{
                     <td>{item.description}</td>
                     
                      <td>  
-                    <button className='btn btn-secondary'>Edit</button>
-                    <button className='btn btn-success'>Delete</button>
+                    <button className='btn btn-secondary'  onClick={() => handleEdit(item.id)} >Edit</button>
+                    <button className='btn btn-success' onClick={() => handleDelete(item.id)}>Delete</button>
                      </td>
                
               </tr>
