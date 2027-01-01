@@ -9,19 +9,31 @@ let Categories=()=>{
   const {category}= useContext(CategoryContext)
   const {setCategory}=useContext(CategoryContext)
      const [showForm, setShowForm] = useState(false);
+     const [editItem, setEditItem]=useState();
   const formRef = useRef(null);
   const handleDelete = (idToDelete) => {
+    
   const updated = (category || []).filter((item) => item.id !== idToDelete);
   setCategory(updated);
  
 };
-const [editData, setEditData] = useState(null);
-
 const handleEdit = (item) => {
-  setEditData(item);
-  setShowForm(true);
-};
+setEditItem(item);
+ setShowForm(true);
+}
 
+const editSave = (idToEdit, updatedData) => {
+  const edit = (category || []).map((item) => {
+    if (item.id === idToEdit) {
+      return { ...item, ...updatedData };
+    }
+    return item;
+  });
+
+  setCategory(edit);
+  setEditItem(null);
+  setShowForm(false);
+};
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (formRef.current && !formRef.current.contains(e.target)) {
@@ -46,7 +58,10 @@ const handleEdit = (item) => {
         <div className="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
            <button 
   className={`${style['add-btn']} float-end mt-3`}
-  onClick={() => setShowForm(true)}
+  onClick={() => {setShowForm(true);
+    setEditItem(null)
+  }
+  }
 >
   +Categories
 </button>
@@ -55,7 +70,7 @@ const handleEdit = (item) => {
     
     {showForm && (
       <div className="my-3" ref={formRef}>
-        <CategoryForm />
+        <CategoryForm  editSave={editSave} editItem={editItem} setShowForm={setShowForm} />
       </div>
     )}
 
@@ -127,7 +142,7 @@ const handleEdit = (item) => {
                     <td>{item.description}</td>
                     
                      <td>  
-                    <button className='btn btn-secondary'  onClick={() => handleEdit(item.id)} >Edit</button>
+                    <button className='btn btn-secondary'  onClick={() => handleEdit(item)} >Edit</button>
                     <button className='btn btn-success' onClick={() => handleDelete(item.id)}>Delete</button>
                      </td>
                

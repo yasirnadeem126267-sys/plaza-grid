@@ -1,8 +1,9 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import styles from './CategoryForm.module.css';
 import { CategoryContext } from '../../../CategoryContext';
-function CategoryForm() {
+function CategoryForm(props) {
   const {setCategory}= useContext(CategoryContext);
+  const {category}= useContext(CategoryContext)
   const [formData, setFormData] = useState({
     categoryName: '',         
     mainCategory: '',   
@@ -13,6 +14,22 @@ function CategoryForm() {
     description:'',
    
   });
+useEffect(() => {
+  if (props.editItem) {
+    setFormData(props.editItem);
+  } else {
+    setFormData({
+      categoryName: '',
+      mainCategory: '',
+      productCount: '',
+      slug: '',
+      status: 'Active',
+      quickAction: '',
+      description: '',
+    });
+  }
+}, [props.editItem]);
+
   const generateSlug = (text) => {
     return text
       .toLowerCase()
@@ -40,24 +57,29 @@ function CategoryForm() {
       }));
     }
     
- const [slug, setSlug] = useState('')
+ 
   };
   const handleSubmit = (e) => {
     e.preventDefault();
+     if (props.editItem) {
+    props.editSave(props.editItem.id, formData);
+  } else{
      setCategory((prev) => [
-      ...prev,
+      ...(prev || []),
       { ...formData, id: Date.now() },
     ]);
+    if (props.setShowForm) props.setShowForm(false);
+  }
    setFormData({
      categoryName: '',         
     mainCategory: '',   
     productCount:'', 
     slug:'',
-    status:'',
+    status:'Active',
     quickAction:'',
     description:'',
    })
-   console.log(formData)
+   
   };
  
 
@@ -76,8 +98,7 @@ function CategoryForm() {
             </div>
 
             <div className="card-body p-4 bg-white">
-              <form onSubmit={handleSubmit}>
-                
+              <form onSubmit={handleSubmit} >
                 {/* Row 1: Category Name & Parent Category */}
                 <div className="row mb-3">
                   <div className="col-md-6 mb-3 mb-md-0">
