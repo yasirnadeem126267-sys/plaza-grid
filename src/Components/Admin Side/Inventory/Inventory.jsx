@@ -1,19 +1,41 @@
-import React from "react";
+import React, { useContext } from "react";
 import styles from "./Inventory.module.css";
-
+import { CategoryContext } from "../../../CategoryContext";
+import { useState } from "react";
 const Inventory = () => {
-  const inventoryData = [
-    { id: 1, sku: "TS-101", name: "Cotton T-Shirt", category: "Mens", stock: 45, status: "In Stock" },
-    { id: 2, sku: "JN-204", name: "Denim Jeans", category: "Mens", stock: 4, status: "Low Stock" },
-    { id: 3, sku: "KR-305", name: "Summer Kurti", category: "Womens", stock: 0, status: "Out of Stock" },
-    { id: 4, sku: "EL-410", name: "Wireless Earbuds", category: "Electronics", stock: 18, status: "In Stock" },
-  ];
+  const {category}= useContext(CategoryContext)
+   const {setCategory}= useContext(CategoryContext)
+   const [editId, setEditId] = useState(null);
+const [editStock, setEditStock] = useState(0);
+const handleDelete = (id) => {
+  setCategory(category.filter((item) => item.id !== id));
+};
+
+const handleEdit = (item) => {
+  setEditId(item.id);
+  setEditStock(item.stock || 0);
+};
+  const handleSave = (id) => {
+  const updatedStock = Number(editStock);
+  setCategory(
+    category.map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            stock: updatedStock,
+            status: updatedStock === 0 ? "Out of Stock" : updatedStock <= 5 ? "Low Stock" : "In Stock",
+          }
+        : item
+    )
+  );
+  setEditId(null);
+};
 
   return (
     <div className="container-fluid py-4">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h4 className="mb-0">Inventory</h4>
-        <span className="text-muted">Total Products: {inventoryData.length}</span>
+        <span className="text-muted">Total Products: {category.length}</span>
       </div>
 
       <div className="card">
@@ -30,12 +52,25 @@ const Inventory = () => {
               </tr>
             </thead>
             <tbody>
-              {inventoryData.map((item) => (
+              {category.map((item) => (
                 <tr key={item.id}>
                   <td>{item.sku}</td>
-                  <td>{item.name}</td>
+                  <td>{item.categoryName}</td>
                   <td>{item.category}</td>
-                  <td>{item.stock}</td>
+                  <td>
+  {editId === item.id ? (
+    <input
+      type="number"
+      className="form-control form-control-sm"
+      style={{ width: "80px" }}
+      value={editStock}
+      onChange={(e) => setEditStock(e.target.value)}
+    />
+  ) : (
+    item.stock
+  )}
+</td>
+
                   <td>
                     <span
                       className={`badge ${
@@ -51,9 +86,17 @@ const Inventory = () => {
                   </td>
                   <td>
                     <div className="d-flex gap-2">
-                      <button className="btn btn-sm btn-outline-primary">Edit</button>
-                      <button className="btn btn-sm btn-outline-danger">Delete</button>
-                    </div>
+                      {editId === item.id ? (
+      <button className="btn btn-sm btn-success" onClick={() => handleSave(item.id)}>
+        Save
+      </button>
+    ) : (
+                      <button className="btn btn-sm btn-outline-primary" onClick={() => handleEdit(item)}>Edit</button>
+    )}
+                      <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(item.id)}>Delete</button>
+    
+    </div>
+        
                   </td>
                 </tr>
               ))}
